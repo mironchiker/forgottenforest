@@ -1,2 +1,30 @@
-# forgottenforest
-Forge 1.20.1 mod: Forgotten zombies and the Watcher between the trees
+# Forgotten Forest — мод для Minecraft 1.20.1 (Forge 47.3.0)
+
+Тихий мод про заброшенный лес.
+
+- **Забытый** — медленный зомби, который появляется в лесах ночью. Замирает, когда на него смотришь.
+- **Наблюдатель** — высокий тёмный силуэт с белыми глазами. Появляется между деревьями, когда срубил 30 брёвен. Смотрит на тебя. Если смотреть на него слишком долго или ударить — перемещается за другие деревья. Его нельзя убить, и он не атакует.
+
+## Сборка
+
+Нужны JDK 17 и Gradle 8.1.1.
+
+```
+gradle build
+```
+
+Готовый jar будет в `build/libs/`.
+
+Для теста клиента:
+
+```
+gradle runClient
+```
+
+Чтобы добавить `gradlew`, выполни один раз `gradle wrapper --gradle-version 8.1.1` и закоммить файлы.
+
+## Настройка
+
+- `gradle.properties` — версии, `mod_id`, автор и описание.
+- Текстуры в `src/main/resources/assets/forgottenforest/textures/entity/` — 64×64 PNG, можно заменить своими.
+- Частота появления Наблюдателя — `LOGS_PER_WATCHER` в `ForgottenForest.java`.
