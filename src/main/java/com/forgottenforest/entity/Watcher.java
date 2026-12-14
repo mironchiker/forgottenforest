@@ -52,9 +52,10 @@ public class Watcher extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (this.level.isClientSide) return;
+        Level level = this.getLevel();
+        if (level.isClientSide) return;
 
-        Player nearest = this.level.getNearestPlayer(this, SEARCH_RANGE);
+        Player nearest = level.getNearestPlayer(this, SEARCH_RANGE);
         if (nearest == null) {
             if (++idleTicks > IDLE_LIMIT) this.discard();
             return;
@@ -63,7 +64,7 @@ public class Watcher extends Monster {
 
         this.lookAt(EntityAnchorArgument.Anchor.EYES, nearest.getEyePosition());
 
-        if (isLookingAt(nearest, this, this.level)) {
+        if (isLookingAt(nearest, this, level)) {
             if (++lookedAtTicks > LOOK_THRESHOLD) {
                 lookedAtTicks = 0;
                 relocate();
@@ -75,13 +76,13 @@ public class Watcher extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!this.level.isClientSide) relocate();
+        if (!this.getLevel().isClientSide) relocate();
         return false;
     }
 
     /** Перемещается примерно в 20–32 блоках от игрока, у дерева. Если места нет — остаётся на месте. */
     private void relocate() {
-        if (!(this.level instanceof ServerLevel server)) return;
+        if (!(this.getLevel() instanceof ServerLevel server)) return;
         Player player = server.getNearestPlayer(this, SEARCH_RANGE);
         if (player == null) return;
 

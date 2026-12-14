@@ -18,10 +18,11 @@ public class Forgotten extends Zombie {
     @Override
     public void tick() {
         super.tick();
-        if (this.level.isClientSide) return;
+        Level level = this.getLevel();
+        if (level.isClientSide) return;
 
-        Player player = this.level.getNearestPlayer(this, 16.0);
-        if (player != null && Watcher.isLookingAt(player, this, this.level)) {
+        Player player = level.getNearestPlayer(this, 16.0);
+        if (player != null && Watcher.isLookingAt(player, this, level)) {
             this.getNavigation().stop();
             this.setTarget(null);
             this.setDeltaMovement(0.0, this.getDeltaMovement().y, 0.0);
